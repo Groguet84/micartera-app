@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 
 import '../core/ajustes.dart';
+import '../core/sesion.dart';
 import '../widgets/comunes.dart';
 import 'ajustes_screen.dart';
 
 /// Las secciones de la app: barra inferior en el móvil y lateral en pantallas anchas.
 class InicioScreen extends StatefulWidget {
-  const InicioScreen({super.key, required this.ajustes});
+  const InicioScreen({super.key, required this.ajustes, required this.sesion});
 
   final Ajustes ajustes;
+  final Sesion sesion;
 
   @override
   State<InicioScreen> createState() => _InicioScreenState();
@@ -24,7 +26,7 @@ class _InicioScreenState extends State<InicioScreen> {
     (nombre: 'Movimientos', icono: Icons.swap_vert, pantalla: _pendiente(Icons.swap_vert)),
     (nombre: 'Cuentas', icono: Icons.account_balance_outlined, pantalla: _pendiente(Icons.account_balance_outlined)),
     (nombre: 'Criptos', icono: Icons.currency_bitcoin, pantalla: _pendiente(Icons.currency_bitcoin)),
-    (nombre: 'Ajustes', icono: Icons.settings_outlined, pantalla: AjustesScreen(ajustes: widget.ajustes)),
+    (nombre: 'Ajustes', icono: Icons.settings_outlined, pantalla: AjustesScreen(ajustes: widget.ajustes, sesion: widget.sesion)),
   ];
 
   Widget _pendiente(IconData icono) => VistaVacia(icono: icono, texto: 'Próximamente');

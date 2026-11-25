@@ -35,3 +35,36 @@ class VistaVacia extends StatelessWidget {
     );
   }
 }
+
+/// Aviso de error dentro de una pantalla o formulario.
+class MensajeError extends StatelessWidget {
+  const MensajeError(this.texto, {super.key});
+
+  final String texto;
+
+  @override
+  Widget build(BuildContext context) {
+    final colores = Theme.of(context).colorScheme;
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(color: colores.errorContainer, borderRadius: BorderRadius.circular(12)),
+        child: Row(children: [
+          Icon(Icons.error_outline, color: colores.onErrorContainer),
+          const SizedBox(width: 12),
+          Expanded(child: Text(texto, style: TextStyle(color: colores.onErrorContainer))),
+        ]),
+      ),
+    );
+  }
+}
+
+/// Rueda de carga del tamaño de un botón.
+class IndicadorPequeno extends StatelessWidget {
+  const IndicadorPequeno({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2));
+}
