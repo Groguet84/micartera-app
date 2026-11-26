@@ -4,6 +4,7 @@ import '../core/ajustes.dart';
 import '../core/api_client.dart';
 import '../core/sesion.dart';
 import '../widgets/comunes.dart';
+import 'categorias_screen.dart';
 
 class AjustesScreen extends StatefulWidget {
   const AjustesScreen({super.key, required this.ajustes, required this.sesion});
@@ -62,6 +63,21 @@ class _AjustesScreenState extends State<AjustesScreen> {
           Text('Tu cuenta', style: titulo),
           const SizedBox(height: 8),
           _cuenta(),
+          const SizedBox(height: 24),
+          Text('Datos', style: titulo),
+          const SizedBox(height: 8),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(
+              leading: const Icon(Icons.label_outline),
+              title: const Text('Categorías'),
+              subtitle: const Text('De gastos y de ingresos, con subcategorías'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => CategoriasScreen(api: widget.sesion.api)),
+              ),
+            ),
+          ),
           const SizedBox(height: 24),
           Text('Tema', style: titulo),
           const SizedBox(height: 8),

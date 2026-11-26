@@ -115,3 +115,39 @@ class FlechaSigno extends StatelessWidget {
 /// Verde para lo positivo, legible en claro y en oscuro.
 Color colorPositivo(BuildContext context) =>
     Theme.of(context).brightness == Brightness.dark ? const Color(0xFF0CA30C) : const Color(0xFF006300);
+
+/// Pregunta antes de hacer algo que no se puede deshacer.
+Future<bool> confirmar(BuildContext context, String pregunta, {String? detalle, String boton = 'Borrar'}) async {
+  final respuesta = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(pregunta),
+      content: detalle == null ? null : Text(detalle),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancelar')),
+        FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(boton)),
+      ],
+    ),
+  );
+  return respuesta ?? false;
+}
+
+/// Mensaje breve abajo de la pantalla.
+void mostrarMensaje(BuildContext context, String texto) =>
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(texto)));
+
+/// Botón principal de un formulario, con rueda mientras guarda.
+class BotonGuardar extends StatelessWidget {
+  const BotonGuardar({super.key, required this.guardando, required this.alPulsar, this.texto = 'Guardar'});
+
+  final bool guardando;
+  final VoidCallback alPulsar;
+  final String texto;
+
+  @override
+  Widget build(BuildContext context) => FilledButton(
+        onPressed: guardando ? null : alPulsar,
+        style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+        child: guardando ? const IndicadorPequeno() : Text(texto),
+      );
+}

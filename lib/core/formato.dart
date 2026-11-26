@@ -47,3 +47,33 @@ String mesApi(DateTime mes) => '${mes.year}-${mes.month.toString().padLeft(2, '0
 
 /// "2026-11-05", como lo espera la API.
 String fechaApi(DateTime f) => '${mesApi(f)}-${f.day.toString().padLeft(2, '0')}';
+
+/// Lo que el usuario escribe en un campo de importe -> texto para la API, o null si no es válido.
+/// Acepta "1234,5", "1234.50", "1.234,56" y "-20". Como mucho [decimales] decimales.
+String? leerImporte(String texto, {int decimales = 2}) {
+  var t = texto.trim().replaceAll(' ', '').replaceAll('€', '');
+  final negativo = t.startsWith('-');
+  if (negativo) t = t.substring(1);
+  if (t.contains(',')) {
+    // La coma es el decimal y los puntos separan miles
+    t = t.replaceAll('.', '').replaceAll(',', '.');
+  } else if (RegExp(r'^\d{1,3}(\.\d{3})+$').hasMatch(t)) {
+    t = t.replaceAll('.', ''); // "1.234" son mil doscientos treinta y cuatro
+  }
+  final valido = RegExp('^\\d+(\\.\\d{1,$decimales})?\$').hasMatch(t);
+  if (!valido) return null;
+  return negativo && RegExp(r'[1-9]').hasMatch(t) ? '-$t' : t;
+}
+
+/// Suma importes exactos con 2 decimales: ["10.10", "-0.05"] -> "10.05".
+String sumarImportes(Iterable<String> importes) {
+  var centimos = BigInt.zero;
+  for (final i in importes) {
+    final negativo = i.startsWith('-');
+    final partes = (negativo ? i.substring(1) : i).split('.');
+    final valor = BigInt.parse(partes[0] + (partes.length > 1 ? partes[1] : '').padRight(2, '0').substring(0, 2));
+    centimos += negativo ? -valor : valor;
+  }
+  final texto = centimos.abs().toString().padLeft(3, '0');
+  return '${centimos.isNegative ? '-' : ''}${texto.substring(0, texto.length - 2)}.${texto.substring(texto.length - 2)}';
+}
