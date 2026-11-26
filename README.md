@@ -21,3 +21,12 @@ En un móvil Android conectado por USB, `adb reverse tcp:8000 tcp:8000` le da ac
 flutter analyze
 flutter test
 ```
+
+## Icono
+
+El dibujo está en `assets/icono/icono.svg`. Después de cambiarlo, genera los
+iconos de la web y de Android (hace falta ImageMagick 7):
+
+```bash
+tool/generar_iconos.sh
+```

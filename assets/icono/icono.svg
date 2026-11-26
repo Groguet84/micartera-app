@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Fondo con el color de la app -->
+  <rect width="512" height="512" rx="112" fill="#00796B"/>
+  <!-- Dibujo: una cartera con una tarjeta asomando -->
+  <rect x="150" y="128" width="200" height="120" rx="22" fill="#80CBC4"/>
+  <rect x="116" y="176" width="280" height="200" rx="40" fill="#FFFFFF"/>
+  <rect x="300" y="236" width="112" height="80" rx="26" fill="#004D40"/>
+  <circle cx="340" cy="276" r="14" fill="#FFFFFF"/>
+</svg>
