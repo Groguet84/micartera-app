@@ -4,6 +4,7 @@ import '../core/ajustes.dart';
 import '../core/sesion.dart';
 import '../widgets/comunes.dart';
 import 'ajustes_screen.dart';
+import 'resumen_screen.dart';
 
 /// Las secciones de la app: barra inferior en el móvil y lateral en pantallas anchas.
 class InicioScreen extends StatefulWidget {
@@ -22,7 +23,7 @@ class _InicioScreenState extends State<InicioScreen> {
   int _actual = 0;
 
   late final _secciones = <({String nombre, IconData icono, Widget pantalla})>[
-    (nombre: 'Resumen', icono: Icons.pie_chart_outline, pantalla: _pendiente(Icons.pie_chart_outline)),
+    (nombre: 'Resumen', icono: Icons.pie_chart_outline, pantalla: ResumenScreen(api: widget.sesion.api)),
     (nombre: 'Movimientos', icono: Icons.swap_vert, pantalla: _pendiente(Icons.swap_vert)),
     (nombre: 'Cuentas', icono: Icons.account_balance_outlined, pantalla: _pendiente(Icons.account_balance_outlined)),
     (nombre: 'Criptos', icono: Icons.currency_bitcoin, pantalla: _pendiente(Icons.currency_bitcoin)),

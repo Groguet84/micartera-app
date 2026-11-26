@@ -68,3 +68,50 @@ class IndicadorPequeno extends StatelessWidget {
   Widget build(BuildContext context) =>
       const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2));
 }
+
+/// Error que ocupa la pantalla, con botón para reintentar.
+class VistaError extends StatelessWidget {
+  const VistaError(this.mensaje, {super.key, required this.alReintentar});
+
+  final String mensaje;
+  final VoidCallback alReintentar;
+
+  @override
+  Widget build(BuildContext context) => Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Icon(Icons.cloud_off_outlined, size: 56, color: Theme.of(context).colorScheme.outline),
+            const SizedBox(height: 12),
+            Text(mensaje, textAlign: TextAlign.center),
+            const SizedBox(height: 16),
+            FilledButton.tonalIcon(onPressed: alReintentar, icon: const Icon(Icons.refresh), label: const Text('Reintentar')),
+          ]),
+        ),
+      );
+}
+
+/// Indica si un importe es positivo o negativo con una flecha, además del signo del texto
+/// (así no depende solo del color).
+class FlechaSigno extends StatelessWidget {
+  const FlechaSigno(this.importe, {super.key, this.tamano = 18});
+
+  final String importe;
+  final double tamano;
+
+  @override
+  Widget build(BuildContext context) {
+    final valor = double.tryParse(importe) ?? 0;
+    if (valor == 0) return SizedBox(width: tamano);
+    final colores = Theme.of(context).colorScheme;
+    return Icon(
+      valor > 0 ? Icons.arrow_upward : Icons.arrow_downward,
+      size: tamano,
+      color: valor > 0 ? colorPositivo(context) : colores.error,
+    );
+  }
+}
+
+/// Verde para lo positivo, legible en claro y en oscuro.
+Color colorPositivo(BuildContext context) =>
+    Theme.of(context).brightness == Brightness.dark ? const Color(0xFF0CA30C) : const Color(0xFF006300);

@@ -14,6 +14,9 @@ class ApiException implements Exception {
   String toString() => mensaje;
 }
 
+/// Mensaje para cuando la respuesta no tiene la forma esperada.
+const respuestaInesperada = 'El servidor ha enviado una respuesta que la app no entiende. Inténtalo de nuevo más tarde.';
+
 /// Hace las peticiones a la API y traduce sus errores.
 class ApiClient {
   ApiClient({required String url, http.Client? cliente})
