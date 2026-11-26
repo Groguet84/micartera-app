@@ -119,6 +119,7 @@ class _CuentaFormState extends State<CuentaForm> {
                 helperText: 'Lo que había antes del primer movimiento que apuntes',
               ),
               keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
+              inputFormatters: soloImporte(signo: true),
               validator: (v) => (v ?? '').trim().isEmpty || leerImporte(v!) != null ? null : 'Escribe un importe, como 1250,50',
             ),
             const SizedBox(height: 16),

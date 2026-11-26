@@ -53,7 +53,10 @@ void main() {
 
     await t.enterText(find.widgetWithText(TextFormField, 'Nombre'), 'Hucha');
     await t.tap(find.text('Ahorro'));
+    // Las letras no se pueden escribir; un número mal escrito da aviso
     await t.enterText(find.widgetWithText(TextFormField, 'Saldo inicial'), 'doce');
+    expect(find.widgetWithText(TextFormField, 'doce'), findsNothing);
+    await t.enterText(find.widgetWithText(TextFormField, 'Saldo inicial'), '12,3,4');
     await t.tap(find.text('Guardar'));
     await t.pumpAndSettle();
     expect(find.textContaining('Escribe un importe'), findsOneWidget);

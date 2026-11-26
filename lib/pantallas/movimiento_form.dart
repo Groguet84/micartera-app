@@ -173,6 +173,7 @@ class _MovimientoFormState extends State<MovimientoForm> {
           decoration: const InputDecoration(labelText: 'Importe', suffixText: '€'),
           style: Theme.of(context).textTheme.headlineSmall,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: soloImporte(),
           validator: (v) {
             final importe = leerImporte(v ?? '');
             if (importe == null || importe.startsWith('-')) return 'Escribe un importe, como 12,50';

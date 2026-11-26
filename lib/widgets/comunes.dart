@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+/// Para los campos de importes y cantidades: solo deja escribir cifras, coma y
+/// punto (y el signo menos si [signo] es true).
+List<TextInputFormatter> soloImporte({bool signo = false}) =>
+    [FilteringTextInputFormatter.allow(RegExp(signo ? r'[0-9.,\-]' : r'[0-9.,]'))];
 
 /// Centra el contenido y limita su ancho, para que no se estire en pantallas grandes.
 class AnchoMaximo extends StatelessWidget {

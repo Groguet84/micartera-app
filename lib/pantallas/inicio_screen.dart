@@ -24,6 +24,9 @@ class _InicioScreenState extends State<InicioScreen> {
 
   int _actual = 0;
 
+  // Secciones ya abiertas. Las demás no se construyen (ni piden datos) hasta que se visitan.
+  final _visitadas = <int>{0};
+
   late final _secciones = <({String nombre, IconData icono, Widget pantalla})>[
     (nombre: 'Resumen', icono: Icons.pie_chart_outline, pantalla: ResumenScreen(api: widget.sesion.api)),
     (nombre: 'Movimientos', icono: Icons.swap_vert, pantalla: MovimientosScreen(api: widget.sesion.api)),
@@ -32,14 +35,20 @@ class _InicioScreenState extends State<InicioScreen> {
     (nombre: 'Ajustes', icono: Icons.settings_outlined, pantalla: AjustesScreen(ajustes: widget.ajustes, sesion: widget.sesion)),
   ];
 
-  void _ir(int i) => setState(() => _actual = i);
+  void _ir(int i) => setState(() {
+        _actual = i;
+        _visitadas.add(i);
+      });
 
   @override
   Widget build(BuildContext context) {
     final ancho = MediaQuery.sizeOf(context).width;
     final escritorio = ancho >= _anchoEscritorio;
     // IndexedStack conserva cada sección (su posición, sus filtros...) al cambiar de una a otra
-    final contenido = IndexedStack(index: _actual, children: [for (final s in _secciones) s.pantalla]);
+    final contenido = IndexedStack(index: _actual, children: [
+      for (var i = 0; i < _secciones.length; i++)
+        _visitadas.contains(i) ? _secciones[i].pantalla : const SizedBox.shrink(),
+    ]);
 
     return Scaffold(
       appBar: AppBar(title: Text(_secciones[_actual].nombre)),
