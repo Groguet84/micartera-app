@@ -132,9 +132,10 @@ Future<bool> confirmar(BuildContext context, String pregunta, {String? detalle, 
   return respuesta ?? false;
 }
 
-/// Mensaje breve abajo de la pantalla.
-void mostrarMensaje(BuildContext context, String texto) =>
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(texto)));
+/// Mensaje breve abajo de la pantalla. Sustituye al anterior en vez de esperar a que se vaya.
+void mostrarMensaje(BuildContext context, String texto) => ScaffoldMessenger.of(context)
+  ..hideCurrentSnackBar()
+  ..showSnackBar(SnackBar(content: Text(texto)));
 
 /// Botón principal de un formulario, con rueda mientras guarda.
 class BotonGuardar extends StatelessWidget {

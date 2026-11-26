@@ -5,6 +5,7 @@ import '../core/formato.dart';
 import '../modelos/resumen.dart';
 import '../widgets/barras_categorias.dart';
 import '../widgets/comunes.dart';
+import '../widgets/selector_mes.dart';
 
 /// Patrimonio de hoy y gastos e ingresos del mes elegido.
 class ResumenScreen extends StatefulWidget {
@@ -63,8 +64,8 @@ class _ResumenScreenState extends State<ResumenScreen> {
     }
   }
 
-  void _cambiarMes(int meses) {
-    _mes = DateTime(_mes.year, _mes.month + meses);
+  void _cambiarMes(DateTime mes) {
+    _mes = mes;
     _cargar();
   }
 
@@ -81,11 +82,7 @@ class _ResumenScreenState extends State<ResumenScreen> {
     final cabecera = [
       _Patrimonio(resumen),
       const SizedBox(height: 16),
-      _SelectorMes(
-        mes: _mes,
-        alAnterior: () => _cambiarMes(-1),
-        alSiguiente: _mes.isBefore(_mesActual) ? () => _cambiarMes(1) : null,
-      ),
+      SelectorMes(mes: _mes, ultimo: _mesActual, alCambiar: _cambiarMes),
       const SizedBox(height: 8),
       _CifrasMes(resumen),
       if (_error != null) ...[const SizedBox(height: 16), MensajeError(_error!)],
@@ -195,30 +192,6 @@ class _Linea extends StatelessWidget {
           ?detalle,
         ]),
       ]);
-}
-
-class _SelectorMes extends StatelessWidget {
-  const _SelectorMes({required this.mes, required this.alAnterior, required this.alSiguiente});
-
-  final DateTime mes;
-  final VoidCallback alAnterior;
-  final VoidCallback? alSiguiente;
-
-  @override
-  Widget build(BuildContext context) {
-    final texto = nombreMes(mes);
-    return Row(children: [
-      IconButton(onPressed: alAnterior, icon: const Icon(Icons.chevron_left), tooltip: 'Mes anterior'),
-      Expanded(
-        child: Text(
-          '${texto[0].toUpperCase()}${texto.substring(1)}',
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-      ),
-      IconButton(onPressed: alSiguiente, icon: const Icon(Icons.chevron_right), tooltip: 'Mes siguiente'),
-    ]);
-  }
 }
 
 /// Ingresos, gastos y balance del mes.

@@ -77,3 +77,17 @@ String sumarImportes(Iterable<String> importes) {
   final texto = centimos.abs().toString().padLeft(3, '0');
   return '${centimos.isNegative ? '-' : ''}${texto.substring(0, texto.length - 2)}.${texto.substring(texto.length - 2)}';
 }
+
+const _diasSemana = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+
+/// "Martes, 24 de noviembre" (con el año si no es [hoy]'s).
+String nombreDia(DateTime dia, {DateTime? hoy}) {
+  final referencia = hoy ?? DateTime.now();
+  final texto = '${_diasSemana[dia.weekday - 1]}, ${dia.day} de ${nombresMes[dia.month - 1]}'
+      '${dia.year == referencia.year ? '' : ' de ${dia.year}'}';
+  return '${texto[0].toUpperCase()}${texto.substring(1)}';
+}
+
+/// "24/11/2026"
+String fechaCorta(DateTime f) =>
+    '${f.day.toString().padLeft(2, '0')}/${f.month.toString().padLeft(2, '0')}/${f.year}';

@@ -24,6 +24,8 @@ class CuentasScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
+        // Varias pantallas tienen botón flotante y están cargadas a la vez: cada uno necesita su propia etiqueta
+        heroTag: 'cuentas',
         onPressed: () => _abrir(context),
         icon: const Icon(Icons.add),
         label: const Text('Nueva cuenta'),
