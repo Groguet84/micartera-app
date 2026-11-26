@@ -91,3 +91,6 @@ String nombreDia(DateTime dia, {DateTime? hoy}) {
 /// "24/11/2026"
 String fechaCorta(DateTime f) =>
     '${f.day.toString().padLeft(2, '0')}/${f.month.toString().padLeft(2, '0')}/${f.year}';
+
+/// Precio de una moneda: 2 decimales si vale 1 € o más; si no, todos los que traiga ("0,000012").
+String precioCripto(String precio) => '${numero(precio, decimales: aDouble(precio).abs() >= 1 ? 2 : null)} €';

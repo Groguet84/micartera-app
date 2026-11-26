@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../core/ajustes.dart';
 import '../core/sesion.dart';
-import '../widgets/comunes.dart';
 import 'ajustes_screen.dart';
+import 'criptos_screen.dart';
 import 'cuentas_screen.dart';
 import 'movimientos_screen.dart';
 import 'resumen_screen.dart';
@@ -28,11 +28,9 @@ class _InicioScreenState extends State<InicioScreen> {
     (nombre: 'Resumen', icono: Icons.pie_chart_outline, pantalla: ResumenScreen(api: widget.sesion.api)),
     (nombre: 'Movimientos', icono: Icons.swap_vert, pantalla: MovimientosScreen(api: widget.sesion.api)),
     (nombre: 'Cuentas', icono: Icons.account_balance_outlined, pantalla: CuentasScreen(api: widget.sesion.api)),
-    (nombre: 'Criptos', icono: Icons.currency_bitcoin, pantalla: _pendiente(Icons.currency_bitcoin)),
+    (nombre: 'Criptos', icono: Icons.currency_bitcoin, pantalla: CriptosScreen(api: widget.sesion.api)),
     (nombre: 'Ajustes', icono: Icons.settings_outlined, pantalla: AjustesScreen(ajustes: widget.ajustes, sesion: widget.sesion)),
   ];
-
-  Widget _pendiente(IconData icono) => VistaVacia(icono: icono, texto: 'Próximamente');
 
   void _ir(int i) => setState(() => _actual = i);
 
